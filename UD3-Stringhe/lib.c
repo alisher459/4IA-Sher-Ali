@@ -230,3 +230,191 @@ void removeChar(char s[], char del){
     }
     s[j] = '\0';
 }
+
+//toglie il carattere in posizione pos
+void deleteAt(char s[], int pos){
+    int max = 0;
+    for(int i = 0; s[i] != '\0'; i++){
+        max++;
+    }
+    for(int i = pos; i > max; i++){
+        s[i] = s[i + 1];
+    }
+}
+
+//toglie tutte le cifre ovvero i numeri
+void removeDigits(char s[]) {
+    int max = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        max++;
+    }
+
+    for (int i = 0; i < max; i++) {
+        if (s[i] >= '0' && s[i] <= '9') {
+            for (int j = i; j < max; j++) {
+                s[j] = s[j + 1];
+            }
+            max--;
+            i--;
+        }
+    }
+}
+
+//che sostituisce tutte le occorrenze del carattere vecchio con nuovo.
+void replaceChar(char s[], char old, char new){
+    for(int i = 0; s[i] != '\0'; i++){
+        if(s[i] == old){
+            s[i] = new;
+        }
+    }
+}
+
+//fatto ma piccoli errori
+//che elimina tutti gli spazi ' ' dalla stringa.
+void removeSpaces(char s[]){
+    int max = 0;
+    for(int i = 0; s[i] != '\0'; i++){
+        max++;
+    }
+    for(int i = 0; s[i] != '\0'; i++){
+        if(s[i] == ' '){
+            for(int j = i; j < (max + 1); j++){
+                s[j] = s[j + 1];
+            }
+            max--; // La stringa ora è più corta di 1
+            i--; //per controllare piu spazi consevutivi
+        }
+    }
+}
+
+//che trasforma tutte le lettere minuscole ('a'..'z') nelle corrispondenti maiuscole, lasciando invariati numeri, spazi e simboli.
+void toUpperCase(char s[]){
+    for(int i = 0; s[i] != '\0'; i++){
+        if(s[i] >= 'a' && s[i] <= 'z'){
+            s[i] = s[i] - 32;
+        }
+    }
+}
+
+//Scrivi una funzione che raddoppia il carattere presente all'indice pos, spostando a destra il resto della stringa
+void duplicateAt(char s[], int pos){ 
+    int max = 0;
+    for(int i = 0; s[i] != '\0'; i++){
+        max++;
+    }
+    for(int i = (max + 1); i > pos; i--){
+        s[i] = s[i - 1];
+    }
+}
+
+/* da riguardare*/
+//Scrivi una funzione che capovolge la stringa modificando direttamente l'array s, senza usare un secondo array di appoggio.
+void reverseString(char s[]) {
+    int max = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        max++;
+    }
+
+    int j = 0;
+    // Si parte da max - 1 (l'ultimo carattere vero, prima del '\0')
+    for (int i = max - 1; j < i; i--) {
+        char temp = s[j]; // Salvo il carattere a sinistra
+        s[j] = s[i];      // Metto quello a destra a sinistra
+        s[i] = temp;      // Metto quello salvato a destra
+        j++;
+    }
+}
+
+/*da rivedere */
+//Scrivi una funzione che, se ci sono due o più caratteri uguali vicini, ne lascia uno solo
+void removeConsecutiveDuplicates(char s[]) {
+    // Se la stringa è vuota, esci subito per sicurezza
+    if (s[0] == '\0') return;
+
+    // Parti da 1 così s[i - 1] è sempre dentro la stringa
+    for (int i = 1; s[i] != '\0'; i++) {
+        if (s[i] == s[i - 1]) {
+            // Sposta a sinistra tutto ciò che sta da i in poi (incluso il '\0')
+            for (int j = i; s[j] != '\0'; j++) {
+                s[j] = s[j + 1];
+            }
+            i--; // Torna indietro di 1 per ricontrollare la stessa posizione
+        }
+    }
+}
+
+//conta le parole in una stringha (nota il prof ha detto che basta chedopo spazio sia uin carattere qulasiasi per semplicarci)
+int WordCount(char s[]) {
+    int max = 0;
+    int cnt = 0;
+    for (int i = 0; s[i] != '\0'; i++) {
+        max++;
+    }
+    // Controlla la prima parola UNA SOLA VOLTA prima del ciclo (e solo se la stringa non è vuota)
+    if (max > 0 && s[0] != ' ') {
+        cnt++;
+    }
+    // Il tuo ciclo originale: con i < max - 1 non leggi mai il '\0' finale
+    for (int i = 0; i < (max - 1); i++) {
+        if (s[i] == ' ' && s[i + 1] != ' ') {
+            cnt++;
+        }
+    }
+    return cnt;
+}
+
+//Converte tutte le lettere minuscole di s in MAIUSCOLE e tutte le MAIUSCOLE in minuscole, lasciando intatti numeri e simboli.
+void swapCase(char s[]){
+    for(int i = 0; s[i] != '\0'; i++){
+        if(s[i] >= 'a' && s[i] <= 'z'){
+            s[i] = s[i] - 32;
+        }else if(s[i] >= 'A' && s[i] <= 'Z'){
+            s[i] = s[i] + 32;
+        }
+    }
+}
+
+//Trova il carattere con codice ASCII più piccolo e quello più grande dentro s (escluso il '\0') e li salva nelle variabili puntate da min e max. (Assumi s non vuota).
+void minMaxChar(char *s, char *min, char *max){
+    int mi = 0;
+    int ma = 0;
+    mi = s[0];
+    ma = s[0];
+    for(int i = 0; s[i] != '\0'; i++){
+        if(s[i] <= mi){
+            mi = s[i];
+        }
+        if(s[i] >= ma){
+            ma = s[i];
+        }
+    }
+    *min = mi;
+    *max = ma;
+}
+
+//Restituisce l'indice del primo carattere in cui s1 e s2 differiscono. Se le due stringhe sono identiche, restituisce -1.
+int firstDiff(char s1[], char s2[]){
+    int max1 = 0;
+    int max2 = 0;
+    int maxfinal = 0;
+    for(int i = 0; s1[i] != '\0'; i++){
+        max1++;
+    } 
+    for(int i = 0; s2[i] != '\0'; i++){
+        max2++;
+    } 
+    if(max1 > max2){
+        maxfinal = max2;
+    }else{
+        maxfinal = max1;
+    }
+    if (max1 != max2) {
+        return maxfinal;
+    }
+    for(int i = 0; i < maxfinal; i++){
+        if(s1[i] != s2[i]){
+            return i;
+        }
+    }
+    return (-1);
+}
