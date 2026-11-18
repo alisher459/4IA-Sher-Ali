@@ -418,3 +418,46 @@ int firstDiff(char s1[], char s2[]){
     }
     return (-1);
 }
+
+int strlen(char *s){
+    int max = 0;
+    for(int i = 0; s[i] != '\0'; i++){
+        max++;
+    }
+    return max;
+}
+
+void insertCharAt(char s[],int pos,char x){
+    int max = 0;
+    for(int i = 0; s[i] != '\0'; i++){
+        max++;
+    }
+    max = max + 1;
+    for(int i = max; i > pos; i--){
+        s[i + 1] = s[i];
+    }
+    s[pos] = x;
+}
+
+int SlSp(char *s1,char *s2){
+    int cnt = 0;
+    for(int i = 0; (s1[i] != '\0') ||  (s2[i] != '\0'); i++){
+        if(s1[i] == s2[i]){
+            cnt++;
+        }
+    }
+    return cnt;
+}
+
+void reverse(char s[]){
+    char copy;
+    int max = 0;
+    for(int i = 0; s[i] != '\0'; i++){
+        max++;
+    }
+    copy = s[max];
+    for(int i = 0; s[i] != '\0'; i++){
+        s[i] = s[i + 1];
+    }
+    s[0] = copy;
+}
